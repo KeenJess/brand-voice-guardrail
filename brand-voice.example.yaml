@@ -1,0 +1,51 @@
+# Brand Voice Specification — Example
+# Copy this file to your repo root as brand-voice.yaml and customize.
+
+name: "Acme Corp"
+
+# Scoring dimensions — what defines your brand's voice?
+# Each scored 1-5. Weight adjusts importance (default 1.0).
+dimensions:
+  - name: professional_tone
+    description: "Authoritative but approachable — confident without being condescending"
+    weight: 1.0
+  - name: clarity
+    description: "Jargon explained or avoided — accessible to executives and non-specialists"
+    weight: 1.0
+  - name: brand_alignment
+    description: "Consistent with our positioning as the trusted partner for mid-market companies"
+    weight: 1.0
+  - name: audience_relevance
+    description: "Content framed through business impact, not just technical details"
+    weight: 0.8
+
+# Red lines — any violation auto-fails the check regardless of scores
+red_lines:
+  - "No competitor bashing or negative competitor references"
+  - "No unsubstantiated claims or guarantees (e.g., 'guaranteed ROI')"
+  - "No political commentary or partisan framing"
+  - "No condescending or dismissive language toward the reader"
+
+# Pass thresholds
+pass_threshold:
+  overall: 3.5          # Weighted average of all dimensions must meet this
+  red_line_compliance: 5 # Must be perfect — any red line violation fails
+
+# Voice constants — personality boundaries that never change
+voice_constants:
+  we_are:
+    - "Confident"
+    - "Approachable"
+    - "Technical but clear"
+    - "Outcome-focused"
+  we_are_not:
+    - "Arrogant"
+    - "Casual or sloppy"
+    - "Jargon-heavy"
+    - "Salesy or hyperbolic"
+
+# Tone flex — how tone adapts by context (not enforced in scoring, used as guidance)
+tone_flex:
+  formality: "medium"        # high | medium | low
+  energy: "warm"             # high | warm | medium | low
+  technical_depth: "medium"  # high | medium | low
