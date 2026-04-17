@@ -1,0 +1,10 @@
+{
+  "mission_control_integration": {
+    "supports_automated_mode": true,
+    "dpo_reporting_protocol": "audit_log",
+    "preferred_invocation": "task",
+    "done_signal": "DONE: brand-voice-guardrail",
+    "yolo_safe": false
+  },
+  "test": "echo 'manual smoke tests only — see tests/README.md'"
+}
