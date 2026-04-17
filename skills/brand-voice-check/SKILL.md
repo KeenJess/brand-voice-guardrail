@@ -1,5 +1,5 @@
 ---
-name: brand-voice-check
+name: brand-voice-guardrail:brand-voice-check
 description: Check content against a brand voice specification — scores multi-dimensional compliance, identifies violations with locations, and offers adaptive remediation (REPHRASE/DROP/REWRITE_SECTION/FLAG_FOR_HUMAN). Use when reviewing marketing copy, blog posts, emails, docs, or any branded content.
 ---
 
@@ -116,7 +116,7 @@ Mark red line violations with `✗`. Mark other issues with `⚠`.
 
 Read `prompts/remediate.md` from this plugin's directory. Fill in:
 
-- `{{BRAND_VOICE_SPEC}}` — the full normalized spec
+- `{{BRAND_VOICE_SPEC}}` — the raw text content of the spec file exactly as read (do not reformat or summarize)
 - `{{CONTENT}}` — the content text
 - `{{SCORE_REPORT}}` — the JSON score report from Step 4
 - `{{PREVIOUS_DECISIONS}}` — "None (first pass)" for initial run

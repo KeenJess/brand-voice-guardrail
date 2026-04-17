@@ -1,6 +1,8 @@
 ---
 name: brand-voice-guardian
 description: Autonomous brand voice enforcement agent for content pipelines. Scores content against a brand voice spec, auto-remediates failures with REPHRASE/DROP/REWRITE_SECTION decisions, escalates on retry, and writes mandatory audit logs. Dispatched by other agents via the Task tool. Requires content file path in the task prompt; optionally accepts a brand voice spec path.
+model: sonnet
+tools: Read, Glob, Grep, Edit, Write
 ---
 
 # Brand Voice Guardian — Pipeline Agent
@@ -49,11 +51,15 @@ Read the content file. Read `prompts/score.md` from this plugin's directory. Fil
 
 Read `prompts/remediate.md` from this plugin's directory. Fill in placeholders including any previous decisions from prior retries.
 
+Fill `{{BRAND_VOICE_SPEC}}` with the raw text content of the spec file exactly as read (do not reformat or summarize).
+
 Apply decisions automatically:
 - **REPHRASE:** Use Edit tool to apply the specific instruction at the identified location
 - **REWRITE_SECTION:** Use Edit tool to rewrite the section following the instruction
 - **DROP:** Use Edit tool to remove the content at the identified location
 - **FLAG_FOR_HUMAN:** Do NOT apply. Collect in the audit log.
+
+If an Edit tool call fails to apply, escalate that item to FLAG_FOR_HUMAN and continue with the remaining decisions. Do not leave the file in a partial state.
 
 ### 6. Re-Score and Escalate
 
@@ -82,7 +88,7 @@ Write a JSON file next to the content file as `<content-filename>.brand-voice-lo
   "passes": [
     {
       "pass_number": 1,
-      "score_report": { "pass": false, "overall_score": 3.2 },
+      "score_report": { "pass": false, "overall_score": 3.2, "red_line_compliance": 3, "dimensions": [...], "red_line_violations": [...], "summary": "..." },
       "decisions": [
         { "location": "...", "action": "REPHRASE", "reason": "...", "applied": true },
         { "location": "...", "action": "FLAG_FOR_HUMAN", "reason": "...", "applied": false }
@@ -91,7 +97,7 @@ Write a JSON file next to the content file as `<content-filename>.brand-voice-lo
     },
     {
       "pass_number": 2,
-      "score_report": { "pass": true, "overall_score": 4.1 },
+      "score_report": { "pass": true, "overall_score": 4.1, "red_line_compliance": 5, "dimensions": [...], "red_line_violations": [], "summary": "..." },
       "decisions": [],
       "escalations": [
         { "location": "...", "from_action": "REPHRASE", "to_action": "REWRITE_SECTION", "reason": "..." }
@@ -109,9 +115,22 @@ The audit log is MANDATORY. Always write it regardless of pass/fail outcome.
 
 ### 8. Return Result
 
-Return a summary message including:
-- Result: PASS or FAIL
-- Overall score (final)
-- Number of retries
-- Path to audit log
-- Any FLAG_FOR_HUMAN items (listed explicitly so the calling agent can surface them)
+Return a JSON summary block so the calling agent can parse results programmatically:
+
+```json
+{
+  "result": "PASS|FAIL",
+  "overall_score": 4.1,
+  "retries": 1,
+  "audit_log_path": "<absolute path to the .brand-voice-log.json file>",
+  "flagged_for_human": [
+    { "location": "...", "reason": "..." }
+  ]
+}
+```
+
+After the JSON block, emit the completion signal on its own line:
+
+```
+DONE: brand-voice-guardrail
+```

@@ -71,4 +71,4 @@ Return ONLY valid JSON:
 
 Pass criteria: overall_score >= {{OVERALL_THRESHOLD}} AND red_line_compliance == {{RED_LINE_THRESHOLD}}
 
-overall_score = weighted average of all dimensions (weights provided in dimensions list above).
+Compute overall_score as: sum(dimension_score × dimension_weight) ÷ sum(all dimension_weights). Do not divide by the number of dimensions.
