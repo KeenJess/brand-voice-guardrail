@@ -1,0 +1,25 @@
+name: "TestBrand"
+dimensions:
+  - name: professional_tone
+    description: "Authoritative but approachable"
+    weight: 1.0
+  - name: clarity
+    description: "Clear, jargon-free language"
+    weight: 1.0
+  - name: brand_alignment
+    description: "Focused on helping mid-market companies adopt AI"
+    weight: 1.0
+red_lines:
+  - "No competitor bashing"
+  - "No unsubstantiated guarantees"
+  - "No political commentary"
+pass_threshold:
+  overall: 3.5
+  red_line_compliance: 5
+voice_constants:
+  we_are: ["Confident", "Helpful", "Clear"]
+  we_are_not: ["Arrogant", "Salesy", "Jargon-heavy"]
+tone_flex:
+  formality: "medium"
+  energy: "warm"
+  technical_depth: "medium"
