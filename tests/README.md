@@ -6,7 +6,7 @@ Manual verification that the plugin works end-to-end.
 
 Install the plugin locally:
 ```bash
-claude plugins add ./brand-voice-guardrail
+claude plugins add .
 ```
 
 ## Test 1: Passing Content

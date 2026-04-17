@@ -34,7 +34,7 @@ If NOT found, offer two options:
 - Ask for the website URL (or 3-5 representative URLs)
 - Use WebFetch to retrieve homepage + about page + 2-3 blog posts (or user-provided URLs)
 - Read `prompts/extract-voice.md` from this plugin's directory
-- Feed the page content into the extraction prompt
+- Fill `{{PAGES}}` with the concatenated fetched page content
 - Present the generated spec to the user for review
 - Save as `brand-voice.yaml` in the repo root after approval
 
@@ -127,17 +127,19 @@ Present the decisions in a readable format:
 
 ```
 Remediation Plan:
-  REPHRASE  Paragraph 5 — "Unlike [Competitor]..." → Remove competitor reference, reframe as outcome
-  FLAG      Section 3 — "We guarantee 10x ROI" → Human review needed (potential legal claim)
-  REWRITE   Section 2 — Restructure to lead with business impact, not technical details
+  REPHRASE         Paragraph 5 — "Unlike [Competitor]..." → Remove competitor reference, reframe as outcome
+  FLAG_FOR_HUMAN   Section 3 — "We guarantee 10x ROI" → Human review needed (potential legal claim)
+  REWRITE_SECTION  Section 2 — Restructure to lead with business impact, not technical details
+  DROP             Section 4 — Fundamentally off-brand, no salvage
 ```
 
 Then ask:
 
-> "Apply the REPHRASE and REWRITE_SECTION fixes? (FLAG_FOR_HUMAN items need your input) [y/n]"
+> "Apply the REPHRASE, DROP, and REWRITE_SECTION fixes? (FLAG_FOR_HUMAN items need your input) [y/n]"
 
 **If yes:**
 - For each REPHRASE decision: use the Edit tool to apply the specific instruction at the identified location
+- For each DROP decision: use the Edit tool to remove the content at the identified location
 - For each REWRITE_SECTION decision: use the Edit tool to rewrite the section following the instruction
 - Skip FLAG_FOR_HUMAN items — list them at the end for manual attention
 - After all fixes applied, re-run Step 4 (score) and Step 5 (display) once
@@ -161,10 +163,15 @@ If yes, write a JSON file next to the content file as `<content-filename>.brand-
     {
       "pass_number": 1,
       "score_report": { ... },
-      "decisions": [ ... ]
+      "decisions": [
+        { "location": "...", "action": "REPHRASE", "reason": "...", "applied": true }
+      ],
+      "escalations": []
     }
   ],
   "final_result": "pass|fail",
-  "flagged_for_human": [ ... ]
+  "flagged_for_human": [
+    { "location": "...", "reason": "..." }
+  ]
 }
 ```

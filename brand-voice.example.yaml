@@ -44,7 +44,7 @@ voice_constants:
     - "Jargon-heavy"
     - "Salesy or hyperbolic"
 
-# Tone flex — how tone adapts by context (not enforced in scoring, used as guidance)
+# Tone flex — how tone adapts by context (used as context in scoring, not a hard-scored dimension)
 tone_flex:
   formality: "medium"        # high | medium | low
   energy: "warm"             # high | warm | medium | low

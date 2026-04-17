@@ -52,20 +52,18 @@ Return ONLY valid JSON:
       "score": N,
       "max": 5,
       "issues": [
-        "Plain string for non-red-line issues"
-      ]
-    },
-    {
-      "name": "red_line_compliance",
-      "score": N,
-      "max": 5,
-      "issues": [
         {
           "location": "Paragraph N / Section heading / quoted sentence",
-          "violation": "What specifically violates the red line",
-          "red_line": "Which red line rule was violated"
+          "description": "What the issue is"
         }
       ]
+    }
+  ],
+  "red_line_violations": [
+    {
+      "location": "Paragraph N / Section heading / quoted sentence",
+      "violation": "What specifically violates the red line",
+      "red_line": "Which red line rule was violated"
     }
   ],
   "summary": "One sentence summarizing the result"
