@@ -1,0 +1,24 @@
+{
+  "name": "brand-voice-guardrail",
+  "version": "0.1.0",
+  "description": "Enforce brand voice consistency on any content through closed-loop scoring and adaptive remediation. Interactive skill for human-in-the-loop checks, pipeline agent for autonomous content pipelines. Per-item reasoning with REPHRASE/DROP/REWRITE_SECTION/FLAG_FOR_HUMAN decisions, escalation logic, and auditable decision logs.",
+  "author": {
+    "name": "Jess Keeney",
+    "url": "https://justkeenai.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "brand-voice",
+    "content-guardrail",
+    "editorial",
+    "scoring",
+    "remediation",
+    "marketing",
+    "compliance",
+    "audit"
+  ],
+  "skills": "./skills/",
+  "agents": [
+    "./agents/brand-voice-guardian.md"
+  ]
+}
